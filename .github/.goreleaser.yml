@@ -2,7 +2,7 @@ version: 2
 project_name: openai-exporter
 release:
   github:
-    owner: foxdalas
+    owner: nvtkaszpir
     name: openai-exporter
 
 builds:
@@ -22,9 +22,10 @@ dockers:
     ids:
       - openai-exporter
     image_templates:
-      - "foxdalas/openai-exporter:v{{ .Version }}-amd64"
+      - "ghcr.io/nvtkaszpir/openai-exporter:v{{ .Version }}-amd64"
     build_flag_templates:
       - "--platform=linux/amd64"
+      - "--label=org.opencontainers.image.source=https://github.com/nvtkaszpir/openai-exporter"
     use: buildx
   - id: openai-exporter-docker-arm64
     goos: linux
@@ -32,12 +33,13 @@ dockers:
     ids:
       - openai-exporter
     image_templates:
-      - "foxdalas/openai-exporter:v{{ .Version }}-arm64"
+      - "ghcr.io/nvtkaszpir/openai-exporter:v{{ .Version }}-arm64"
     build_flag_templates:
       - "--platform=linux/arm64"
+      - "--label=org.opencontainers.image.source=https://github.com/nvtkaszpir/openai-exporter"
     use: buildx
 docker_manifests:
-  - name_template: foxdalas/openai-exporter:v{{ .Version }}
+  - name_template: ghcr.io/nvtkaszpir/openai-exporter:v{{ .Version }}
     image_templates:
-      - foxdalas/openai-exporter:v{{ .Version }}-amd64
-      - foxdalas/openai-exporter:v{{ .Version }}-arm64
+      - ghcr.io/nvtkaszpir/openai-exporter:v{{ .Version }}-amd64
+      - ghcr.io/nvtkaszpir/openai-exporter:v{{ .Version }}-arm64
